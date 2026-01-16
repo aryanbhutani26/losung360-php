@@ -1,0 +1,535 @@
+{
+  "info": {
+    "name": "Bulk Order Assignment API",
+    "description": "API collection for testing the Bulk Order Assignment System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "12345"
+  },
+  "item": [
+    {
+      "name": "Orders",
+      "item": [
+        {
+          "name": "Get Unassigned Orders - Default",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/orders/unassigned",
+              "host": ["{{base_url}}"],
+              "path": ["api", "orders", "unassigned"]
+            },
+            "description": "Retrieve all unassigned orders with default pagination (page=1, limit=100)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Unassigned Orders - With Pagination",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/orders/unassigned?page=1&limit=10",
+              "host": ["{{base_url}}"],
+              "path": ["api", "orders", "unassigned"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Page number"
+                },
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "description": "Results per page"
+                }
+              ]
+            },
+            "description": "Retrieve unassigned orders with custom pagination"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Unassigned Orders - Invalid Page",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/orders/unassigned?page=-1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "orders", "unassigned"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "-1",
+                  "description": "Invalid page number (should return 400)"
+                }
+              ]
+            },
+            "description": "Test error handling with invalid page parameter"
+          },
+          "response": []
+        }
+      ],
+      "description": "Endpoints for managing orders"
+    },
+    {
+      "name": "Couriers",
+      "item": [
+        {
+          "name": "Get Available Couriers - All",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/couriers/available",
+              "host": ["{{base_url}}"],
+              "path": ["api", "couriers", "available"]
+            },
+            "description": "Retrieve all available couriers (with capacity)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Available Couriers - By Location",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/couriers/available?location=Downtown",
+              "host": ["{{base_url}}"],
+              "path": ["api", "couriers", "available"],
+              "query": [
+                {
+                  "key": "location",
+                  "value": "Downtown",
+                  "description": "Filter by serviceable location"
+                }
+              ]
+            },
+            "description": "Retrieve available couriers for a specific location"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Available Couriers - Midtown",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/couriers/available?location=Midtown",
+              "host": ["{{base_url}}"],
+              "path": ["api", "couriers", "available"],
+              "query": [
+                {
+                  "key": "location",
+                  "value": "Midtown"
+                }
+              ]
+            },
+            "description": "Retrieve available couriers for Midtown"
+          },
+          "response": []
+        }
+      ],
+      "description": "Endpoints for managing couriers"
+    },
+    {
+      "name": "Assignments",
+      "item": [
+        {
+          "name": "Bulk Assign Orders - Success",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"order_ids\": [1, 2, 3, 4, 5]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/assignments/bulk",
+              "host": ["{{base_url}}"],
+              "path": ["api", "assignments", "bulk"]
+            },
+            "description": "Assign multiple orders to couriers"
+          },
+          "response": []
+        },
+        {
+          "name": "Bulk Assign Orders - Single Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"order_ids\": [1]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/assignments/bulk",
+              "host": ["{{base_url}}"],
+              "path": ["api", "assignments", "bulk"]
+            },
+            "description": "Assign a single order"
+          },
+          "response": []
+        },
+        {
+          "name": "Bulk Assign Orders - Empty Array",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"order_ids\": []\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/assignments/bulk",
+              "host": ["{{base_url}}"],
+              "path": ["api", "assignments", "bulk"]
+            },
+            "description": "Test error handling with empty order_ids array (should return 400)"
+          },
+          "response": []
+        },
+        {
+          "name": "Bulk Assign Orders - Invalid Order IDs",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"order_ids\": [99999, 99998, 99997]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/assignments/bulk",
+              "host": ["{{base_url}}"],
+              "path": ["api", "assignments", "bulk"]
+            },
+            "description": "Test assignment with non-existent order IDs"
+          },
+          "response": []
+        },
+        {
+          "name": "Bulk Assign Orders - Missing Body",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/assignments/bulk",
+              "host": ["{{base_url}}"],
+              "path": ["api", "assignments", "bulk"]
+            },
+            "description": "Test error handling with missing order_ids field (should return 400)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Assignment History - All",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/assignments",
+              "host": ["{{base_url}}"],
+              "path": ["api", "assignments"]
+            },
+            "description": "Retrieve all assignment records with default pagination"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Assignment History - By Date",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/assignments?date=2024-01-15",
+              "host": ["{{base_url}}"],
+              "path": ["api", "assignments"],
+              "query": [
+                {
+                  "key": "date",
+                  "value": "2024-01-15",
+                  "description": "Filter by assignment date (YYYY-MM-DD)"
+                }
+              ]
+            },
+            "description": "Retrieve assignments for a specific date"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Assignment History - By Courier",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/assignments?courier_id=5",
+              "host": ["{{base_url}}"],
+              "path": ["api", "assignments"],
+              "query": [
+                {
+                  "key": "courier_id",
+                  "value": "5",
+                  "description": "Filter by courier ID"
+                }
+              ]
+            },
+            "description": "Retrieve assignments for a specific courier"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Assignment History - By Order",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/assignments?order_id=123",
+              "host": ["{{base_url}}"],
+              "path": ["api", "assignments"],
+              "query": [
+                {
+                  "key": "order_id",
+                  "value": "123",
+                  "description": "Filter by order ID"
+                }
+              ]
+            },
+            "description": "Retrieve assignment for a specific order"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Assignment History - Multiple Filters",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/assignments?date=2024-01-15&courier_id=5&page=1&limit=25",
+              "host": ["{{base_url}}"],
+              "path": ["api", "assignments"],
+              "query": [
+                {
+                  "key": "date",
+                  "value": "2024-01-15"
+                },
+                {
+                  "key": "courier_id",
+                  "value": "5"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "25"
+                }
+              ]
+            },
+            "description": "Retrieve assignments with multiple filters and pagination"
+          },
+          "response": []
+        }
+      ],
+      "description": "Endpoints for bulk assignment and viewing assignment history"
+    },
+    {
+      "name": "Test Workflows",
+      "item": [
+        {
+          "name": "Workflow 1: Complete Assignment Process",
+          "item": [
+            {
+              "name": "Step 1: Get Unassigned Orders",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/orders/unassigned?limit=10",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "orders", "unassigned"],
+                  "query": [
+                    {
+                      "key": "limit",
+                      "value": "10"
+                    }
+                  ]
+                },
+                "description": "Get list of unassigned orders"
+              },
+              "response": []
+            },
+            {
+              "name": "Step 2: Check Available Couriers",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/couriers/available",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "couriers", "available"]
+                },
+                "description": "Verify couriers are available"
+              },
+              "response": []
+            },
+            {
+              "name": "Step 3: Perform Bulk Assignment",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"order_ids\": [1, 2, 3]\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/assignments/bulk",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "assignments", "bulk"]
+                },
+                "description": "Assign the orders (update order_ids based on Step 1)"
+              },
+              "response": []
+            },
+            {
+              "name": "Step 4: Verify Assignments",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/assignments",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "assignments"]
+                },
+                "description": "View the created assignments"
+              },
+              "response": []
+            },
+            {
+              "name": "Step 5: Check Remaining Unassigned",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/orders/unassigned",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "orders", "unassigned"]
+                },
+                "description": "Verify orders were removed from unassigned list"
+              },
+              "response": []
+            }
+          ],
+          "description": "Complete workflow from checking orders to assignment verification"
+        },
+        {
+          "name": "Workflow 2: Location-Specific Assignment",
+          "item": [
+            {
+              "name": "Step 1: Get Downtown Orders",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/orders/unassigned",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "orders", "unassigned"]
+                },
+                "description": "Get unassigned orders (filter Downtown orders manually from response)"
+              },
+              "response": []
+            },
+            {
+              "name": "Step 2: Check Downtown Couriers",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/couriers/available?location=Downtown",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "couriers", "available"],
+                  "query": [
+                    {
+                      "key": "location",
+                      "value": "Downtown"
+                    }
+                  ]
+                },
+                "description": "Check available couriers for Downtown"
+              },
+              "response": []
+            },
+            {
+              "name": "Step 3: Assign Downtown Orders",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"order_ids\": []\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/assignments/bulk",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "assignments", "bulk"]
+                },
+                "description": "Assign Downtown orders (update order_ids from Step 1)"
+              },
+              "response": []
+            }
+          ],
+          "description": "Workflow for location-specific order assignment"
+        }
+      ],
+      "description": "Common testing workflows"
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost/Asssignment",
+      "type": "string"
+    }
+  ]
+}
